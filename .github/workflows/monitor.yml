@@ -1,0 +1,73 @@
+# Checks the official IEC data every 30 minutes and sends alerts through ntfy.
+#
+# Needs one repository secret: NTFY_TOPIC (your private ntfy topic name).
+# The results are saved to the "data" branch as status.json and history.json,
+# which the iPhone app reads.
+name: IEC monitor
+
+on:
+  schedule:
+    # Every 30 minutes. Odd minutes avoid GitHub's busy top-of-the-hour queue.
+    - cron: "7,37 * * * *"
+  workflow_dispatch:     # lets you run a check by hand from the Actions tab
+    inputs:
+      test_notification:
+        description: "Send a test alert instead of checking"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write        # to update the data branch
+
+concurrency:
+  group: iec-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use a cached build if nothing changed
+        uses: actions/cache@v4
+        with:
+          path: .build
+          key: swift-${{ runner.os }}-${{ hashFiles('Package.swift', 'Shared/**', 'Monitor/**') }}
+
+      - name: Build the monitor
+        run: |
+          swift --version
+          swift build -c release --product iec-monitor
+
+      - name: Send a test alert
+        if: ${{ inputs.test_notification }}
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: .build/release/iec-monitor --test-notification
+
+      - name: Fetch the previous status
+        if: ${{ !inputs.test_notification }}
+        run: |
+          mkdir -p out
+          if git fetch --depth=1 origin data 2>/dev/null; then
+            git show FETCH_HEAD:status.json  > out/status.json  || true
+            git show FETCH_HEAD:history.json > out/history.json || true
+          fi
+
+      - name: Check the official IEC data
+        if: ${{ !inputs.test_notification }}
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: .build/release/iec-monitor --state out/status.json --history out/history.json
+
+      - name: Save the status for the app
+        if: ${{ !inputs.test_notification }}
+        run: |
+          cd out
+          git init -q -b data
+          git add status.json history.json
+          git -c user.name="IEC monitor" -c user.email="actions@users.noreply.github.com" \
+              commit -q -m "Check at $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data

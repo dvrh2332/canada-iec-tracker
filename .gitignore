@@ -1,0 +1,8 @@
+.build/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+# Your private ntfy topic name. Never commit it.
+secrets/
