@@ -1,0 +1,46 @@
+{
+  "assessment" : {
+    "evidence" : [
+      "The UK Working Holiday figures all say “To be announced”.",
+      "The official page says: “2026 IEC season is closed”"
+    ],
+    "invitationsStarted" : false,
+    "season" : 2027,
+    "stage" : 0,
+    "status" : "notAnnounced"
+  },
+  "checkedBy" : "cloud",
+  "consecutiveFailures" : 0,
+  "healthAlertOpen" : false,
+  "lastAttemptAt" : "2026-12-12T05:45:28Z",
+  "lastSuccessAt" : "2026-12-12T05:45:28Z",
+  "sentFingerprints" : [
+
+  ],
+  "snapshot" : {
+    "fetchedAt" : "2026-12-12T05:45:28Z",
+    "figuresDate" : "November 6, 2026",
+    "page" : {
+      "dateModified" : "2026-11-19",
+      "panels" : [
+        {
+          "body" : "The pools for the 2026 season are closed. If you received an invitation to apply (ITA) You can still complete and submit your work permit application. If you didn’t receive an ITA for the 2026 season Your profile will be removed from the pool. You can create a new profile when the pools reopen for the 2027 season. Your account and GCkey are still valid. You don’t need to create a new account or sign up for a new GCkey.",
+          "title" : "2026 IEC season is closed"
+        }
+      ],
+      "scheduleParagraphs" : [
+        "The numbers on this page are normally updated on Fridays."
+      ],
+      "scheduleSeason" : 2027
+    },
+    "uk" : {
+      "candidatesInPool" : "To be announced",
+      "chances" : "0",
+      "finalRound" : "To be announced",
+      "firstRound" : "To be announced",
+      "invitationsIssued" : "To be announced",
+      "quota" : "To be announced",
+      "spotsAvailable" : "To be announced"
+    }
+  }
+}
