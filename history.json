@@ -1,0 +1,96 @@
+[
+  {
+    "event" : {
+      "changes" : [
+        {
+          "field" : "Season schedule",
+          "new" : "The numbers on this page are normally updated on Fridays. The information below is based on data available as of December 23, 2026.",
+          "old" : "The numbers on this page are normally updated on Fridays. The information below is based on data available as of December 18, 2026."
+        }
+      ],
+      "detectedAt" : "2026-12-24T21:26:52Z",
+      "fingerprint" : "2027-programmeChange-64818ad95164de1a",
+      "kind" : "programmeChange",
+      "message" : "Season schedule: The numbers on this page are normally updated on Fridays. The information below is based on data available as of December 23, 2026.",
+      "source" : "https:\/\/ircc.canada.ca\/english\/work\/iec\/selections.asp",
+      "title" : "⚠️ Important changes to the IEC programme."
+    },
+    "notified" : true
+  },
+  {
+    "event" : {
+      "changes" : [
+        {
+          "field" : "Season schedule",
+          "new" : "The numbers on this page are normally updated on Fridays. The information below is based on data available as of December 18, 2026.",
+          "old" : "The numbers on this page are normally updated on Fridays. The information below is based on data available as of December 14, 2026."
+        }
+      ],
+      "detectedAt" : "2026-12-19T01:10:18Z",
+      "fingerprint" : "2027-programmeChange-de53bfb2d8166090",
+      "kind" : "programmeChange",
+      "message" : "Season schedule: The numbers on this page are normally updated on Fridays. The information below is based on data available as of December 18, 2026.",
+      "source" : "https:\/\/ircc.canada.ca\/english\/work\/iec\/selections.asp",
+      "title" : "⚠️ Important changes to the IEC programme."
+    },
+    "notified" : true
+  },
+  {
+    "event" : {
+      "changes" : [
+        {
+          "field" : "Season schedule",
+          "new" : "The numbers on this page are normally updated on Fridays. The information below is based on data available as of December 14, 2026."
+        }
+      ],
+      "detectedAt" : "2026-12-15T12:59:13Z",
+      "fingerprint" : "2027-programmeChange-b21056a752f97de4",
+      "kind" : "programmeChange",
+      "message" : "Season schedule: The numbers on this page are normally updated on Fridays. The information below is based on data available as of December 14, 2026.",
+      "source" : "https:\/\/ircc.canada.ca\/english\/work\/iec\/selections.asp",
+      "title" : "⚠️ Important changes to the IEC programme."
+    },
+    "notified" : true
+  },
+  {
+    "event" : {
+      "changes" : [
+        {
+          "field" : "Quota",
+          "new" : "9,196",
+          "old" : "To be announced"
+        },
+        {
+          "field" : "Spots available",
+          "new" : "9,196",
+          "old" : "To be announced"
+        }
+      ],
+      "detectedAt" : "2026-12-15T12:59:13Z",
+      "fingerprint" : "2027-statsChanged-1a124fe5992b05a3",
+      "kind" : "statsChanged",
+      "message" : "Quota: To be announced → 9,196; Spots available: To be announced → 9,196",
+      "source" : "https:\/\/ircc.canada.ca\/english\/work\/iec\/selections.asp?country=gb&cat=wh",
+      "title" : "📊 Changes to UK Working Holiday quota or invitation statistics."
+    },
+    "notified" : true
+  },
+  {
+    "event" : {
+      "changes" : [
+        {
+          "field" : "First round of invitations",
+          "new" : "Week of January 18, 2027",
+          "old" : "To be announced"
+        }
+      ],
+      "detectedAt" : "2026-12-15T12:59:13Z",
+      "fingerprint" : "2027-roundPublished-5de959271fa76371",
+      "kind" : "roundPublished",
+      "message" : "First round of invitations: Week of January 18, 2027.",
+      "source" : "https:\/\/ircc.canada.ca\/english\/work\/iec\/selections.asp?country=gb&cat=wh",
+      "title" : "🔔 A new invitation round has been published."
+    },
+    "notified" : true
+  }
+]
